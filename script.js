@@ -197,12 +197,12 @@ function showBagToast(itemName) {
   cartButton.classList.add('has-update');
 }
 
-function addToCart(name, price) {
+function addToCart(name, price, quantity = 1) {
   const existingItem = cart.find(item => item.name === name && item.price === price);
   if (existingItem) {
-    existingItem.quantity += 1;
+    existingItem.quantity += quantity;
   } else {
-    cart.push({ name, price, quantity: 1 });
+    cart.push({ name, price, quantity });
   }
   updateCart();
 }
@@ -210,7 +210,7 @@ function addToCart(name, price) {
 function sendCartToWhatsApp() {
   if (cart.length === 0) return;
 
-  const order = cart.map(item => `${item.quantity}x ${item.name} - ${item.price}`).join('\n');
+  const order = cart.map(item => `${item.quantity}x ${item.name} - ${item.price} L.L.`).join('\n');
   const total = cart.reduce((sum, item) => {
     const price = getNumericPrice(item.price);
     return price === null ? sum : sum + price * item.quantity;
@@ -229,13 +229,101 @@ function addOrderButtons() {
   document.querySelectorAll('.menu-item').forEach((item, index) => {
     const details = item.querySelector('.text-details');
     const name = details?.querySelector('h3')?.textContent.trim();
-    const prices = details?.querySelector('.prices')?.textContent.trim()
-      || Array.from(details?.querySelectorAll(':scope > span') || [])
-        .map(price => price.textContent.trim())
-        .join(' / ');
+    const sizePriceBlock = item.querySelector('.prices');
+    const prices = sizePriceBlock?.dataset.regular && sizePriceBlock?.dataset.large
+      ? `Regular: ${formatPrice(Number(sizePriceBlock.dataset.regular))} / Large: ${formatPrice(Number(sizePriceBlock.dataset.large))}`
+      : item.dataset.price || details?.dataset.price || '';
 
     if (!details || !name || item.querySelector('.order-button')) {
       return;
+    }
+
+    const burgerPrices = details.querySelector('.burger-prices');
+    let selectedBurgerPrice = null;
+    let selectedBurgerDescription = '';
+    let burgerFooterPrice = null;
+    let cardFooterPrice = null;
+    let burgerQuantity = 1;
+    let burgerQuantityControl = null;
+    if (burgerPrices) {
+      const basePrice = Number(burgerPrices.dataset.base);
+      const cheesePrice = Number(burgerPrices.dataset.cheese);
+      const doublePrice = Number(burgerPrices.dataset.double);
+      const options = document.createElement('div');
+      options.className = 'burger-options';
+      const proteinName = `burger-protein-${index}`;
+      options.innerHTML = `
+        <section class="burger-option-group">
+          <p class="burger-option-heading">Your Choose </p>
+          <div class="burger-protein-options">
+            <label><input type="radio" name="${proteinName}" value="Beef" checked><span>Beef</span></label>
+            <label><input type="radio" name="${proteinName}" value="Chicken"><span>Chicken</span></label>
+          </div>
+        </section>
+        <section class="burger-option-group">
+          <p class="burger-option-heading">Extras</p>
+          <div class="burger-extra-options">
+            <label class="burger-extra-choice burger-cheese-choice">
+              <input type="checkbox" class="burger-cheese">
+              <span class="burger-extra-name">Double Cheese</span>
+              <small>+${formatPrice(cheesePrice)} L.L.</small>
+            </label>
+            <label class="burger-extra-choice burger-double-choice">
+              <input type="checkbox" class="burger-double">
+              <span class="burger-double-type">Double Beef</span>
+              <small>Add a second patty · +${formatPrice(doublePrice)} L.L.</small>
+            </label>
+          </div>
+        </section>
+      `;
+      const syncBurgerPrice = () => {
+        const checkedProtein = options.querySelector(`input[name="${proteinName}"]:checked`);
+        const cheeseInput = options.querySelector('.burger-cheese');
+        const doubleInput = options.querySelector('.burger-double');
+        const protein = checkedProtein?.value || 'Beef';
+        const cheese = cheeseInput?.checked || false;
+        const isDouble = doubleInput?.checked || false;
+        const total = basePrice + (cheese ? cheesePrice : 0) + (isDouble ? doublePrice : 0);
+        const doubleType = options.querySelector('.burger-double-type');
+        if (doubleType) {
+          doubleType.textContent = `Double ${protein}`;
+        }
+        if (burgerFooterPrice) {
+          burgerFooterPrice.textContent = `${formatPrice(total)} L.L.`;
+        }
+        selectedBurgerPrice = total;
+        selectedBurgerDescription = [protein, cheese && 'Double Cheese', isDouble && `Double ${protein} (extra patty)`].filter(Boolean).join(', ');
+      };
+      options.addEventListener('change', syncBurgerPrice);
+      syncBurgerPrice();
+      item.appendChild(options);
+
+      burgerQuantityControl = document.createElement('div');
+      burgerQuantityControl.className = 'menu-quantity-controls';
+      burgerQuantityControl.setAttribute('aria-label', 'Choose quantity');
+      burgerQuantityControl.innerHTML = `
+        <button type="button" data-quantity="decrease" aria-label="Decrease quantity">−</button>
+        <output aria-live="polite">1</output>
+        <button type="button" data-quantity="increase" aria-label="Increase quantity">+</button>
+      `;
+      burgerQuantityControl.addEventListener('click', event => {
+        const action = event.target.closest('button')?.dataset.quantity;
+        if (!action) return;
+        burgerQuantity = Math.max(1, burgerQuantity + (action === 'increase' ? 1 : -1));
+        burgerQuantityControl.querySelector('output').textContent = burgerQuantity;
+      });
+
+      const burgerImage = item.querySelector('.icon-box img');
+      if (burgerImage) {
+        const updateBurgerImage = () => {
+          const protein = options.querySelector(`input[name="${proteinName}"]:checked`).value.toLowerCase();
+          burgerImage.src = burgerImage.dataset[`${protein}Image`];
+          burgerImage.alt = `${name} ${protein} burger`;
+        };
+        options.querySelectorAll(`input[name="${proteinName}"]`).forEach(input => {
+          input.addEventListener('change', updateBurgerImage);
+        });
+      }
     }
 
     const sizeOptions = getPriceOptions(prices || '');
@@ -263,6 +351,12 @@ function addOrderButtons() {
           const input = label.querySelector('input');
           label.classList.toggle('is-selected', input.checked);
         });
+        const checkedInput = sizeSelector.querySelector('input:checked');
+        if (checkedInput && cardFooterPrice) {
+          const variant = checkedInput.value;
+          const value = variant === 'large' ? sizeOptions.large : sizeOptions.regular;
+          cardFooterPrice.textContent = `${variant === 'large' ? 'L' : 'R'}:${formatPrice(value)}`;
+        }
       };
 
       sizeSelector.querySelectorAll('input').forEach(input => {
@@ -275,15 +369,31 @@ function addOrderButtons() {
     const orderButton = document.createElement('button');
     orderButton.className = 'order-button';
     orderButton.type = 'button';
+    orderButton.textContent = 'Add to bag';
     orderButton.innerHTML = '🛍 Add to bag';
     orderButton.addEventListener('click', () => {
       let selectedPrice = prices || 'Price unavailable';
+
+      if (burgerPrices) {
+        selectedPrice = formatPrice(selectedBurgerPrice);
+        addToCart(`${name} (${selectedBurgerDescription})`, selectedPrice, burgerQuantity);
+        showBagToast(name);
+        orderButton.classList.remove('is-added');
+        void orderButton.offsetWidth;
+        orderButton.classList.add('is-added');
+        orderButton.innerHTML = '✓ Added to bag';
+        window.setTimeout(() => {
+          orderButton.classList.remove('is-added');
+          orderButton.innerHTML = '🛍 Add to bag';
+        }, 900);
+        return;
+      }
 
       if (hasSizeOptions) {
         const checkedInput = item.querySelector(`input[name="${sizeName}"]:checked`);
         const selectedVariant = checkedInput ? checkedInput.value : 'regular';
         const selectedValue = selectedVariant === 'large' ? sizeOptions.large : sizeOptions.regular;
-        selectedPrice = `${selectedVariant === 'large' ? 'Large' : 'Regular'}: ${formatPrice(selectedValue)}`;
+        selectedPrice = `${selectedVariant === 'large' ? 'L' : 'R'}:${formatPrice(selectedValue)}`;
       }
 
       addToCart(name, selectedPrice);
@@ -297,7 +407,43 @@ function addOrderButtons() {
         orderButton.innerHTML = '🛍 Add to bag';
       }, 900);
     });
-    item.appendChild(orderButton);
+    if (burgerPrices) {
+      const actions = document.createElement('div');
+      actions.className = 'burger-order-actions';
+      burgerFooterPrice = document.createElement('span');
+      burgerFooterPrice.className = 'burger-footer-price';
+      burgerFooterPrice.textContent = `${formatPrice(selectedBurgerPrice)} L.L.`;
+      actions.append(burgerFooterPrice);
+      actions.append(burgerQuantityControl, orderButton);
+      item.appendChild(actions);
+    } else {
+      const footer = document.createElement('div');
+      footer.className = 'card-order-footer';
+      cardFooterPrice = document.createElement('span');
+      cardFooterPrice.className = 'card-footer-price';
+      if (hasSizeOptions) {
+        cardFooterPrice.textContent = `R:${formatPrice(sizeOptions.regular)}`;
+      } else {
+        const plainPrice = item.dataset.price || details.dataset.price;
+        cardFooterPrice.textContent = plainPrice
+          ? `${formatPrice(Number(plainPrice))} L.L.`
+          : 'Price unavailable';
+      }
+      footer.append(cardFooterPrice, orderButton);
+      item.appendChild(footer);
+
+      if (hasSizeOptions) {
+        const sizeSelector = item.querySelector('.size-selector');
+        const checkedInput = sizeSelector?.querySelector('input:checked');
+        const syncInitialPrice = () => {
+          if (!checkedInput) return;
+          const variant = checkedInput.value;
+          const value = variant === 'large' ? sizeOptions.large : sizeOptions.regular;
+          cardFooterPrice.textContent = `${variant === 'large' ? 'L' : 'R'}:${formatPrice(value)}`;
+        };
+        syncInitialPrice();
+      }
+    }
   });
 }
 
@@ -335,6 +481,63 @@ function setupFeaturedSlider() {
   });
 }
 
+function setupBurgerImageZoom() {
+  const imageBoxes = Array.from(document.querySelectorAll('.burger-card .icon-box'));
+  if (!imageBoxes.length) return;
+
+  const lightbox = document.createElement('div');
+  lightbox.className = 'image-lightbox';
+  lightbox.hidden = true;
+  lightbox.innerHTML = `
+    <button class="image-lightbox-close" type="button" aria-label="Close enlarged image">&times;</button>
+    <img alt="">
+  `;
+  document.body.appendChild(lightbox);
+
+  const lightboxImage = lightbox.querySelector('img');
+  const closeButton = lightbox.querySelector('.image-lightbox-close');
+  let lastOpenedBox = null;
+
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    document.body.classList.remove('image-lightbox-open');
+    lastOpenedBox?.focus();
+  };
+
+  const openLightbox = box => {
+    const image = box.querySelector('img');
+    if (!image) return;
+    lastOpenedBox = box;
+    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.alt = image.alt;
+    lightbox.hidden = false;
+    document.body.classList.add('image-lightbox-open');
+    closeButton.focus();
+  };
+
+  imageBoxes.forEach(box => {
+    box.tabIndex = 0;
+    box.setAttribute('role', 'button');
+    box.setAttribute('aria-label', `Enlarge ${box.querySelector('img')?.alt || 'burger'} image`);
+    box.addEventListener('click', () => openLightbox(box));
+    box.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openLightbox(box);
+      }
+    });
+  });
+
+  closeButton.addEventListener('click', closeLightbox);
+  lightboxImage.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', event => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
+  });
+}
+
 // Attach event listeners to buttons
 document.querySelectorAll('nav button').forEach(button => {
   button.addEventListener('click', () => {
@@ -369,5 +572,6 @@ searchToggle?.addEventListener('click', () => {
 // Initial call to show all
 createCart();
 addOrderButtons();
+setupBurgerImageZoom();
 setupFeaturedSlider();
 filterMenu('all');

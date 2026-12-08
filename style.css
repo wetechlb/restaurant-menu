@@ -1,4 +1,11 @@
 /* Smooth page scrolling for menu navigation and item browsing */
+:root {
+  --brand-orange: #f7941d;
+  --brand-orange-dark: #d96f00;
+  --brand-orange-text: #c2570c;
+  --brand-orange-soft: #fff3e5;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -106,7 +113,7 @@ header {
 }
 
 .featured-label {
-  color: #d97808;
+  color: var(--brand-orange-dark);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -146,7 +153,7 @@ header {
 
 .featured-add:hover,
 .featured-add:focus-visible {
-  background: #d97808;
+  background: var(--brand-orange-dark);
 }
 
 .featured-arrow {
@@ -350,10 +357,13 @@ nav button:hover {
 }
 
 main {
-  padding: 2rem;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1.5rem 10px 2rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
 }
 
 /* --------------------------------- */
@@ -362,15 +372,146 @@ main {
 
 .menu-item {
   display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
+  grid-template-columns: 82px minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
   align-items: start;
-  gap: 15px;
+  column-gap: 10px;
+  row-gap: 8px;
+  /*min-height: 390px;*/
 
   background-color: #ffffffdd;
-  padding: 1rem;
+  padding: 14px 10px 10px;
   border-radius: 8px;
   border: 1px solid #ddd;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.menu-item.burger-card {
+  grid-template-columns: 82px minmax(0, 1fr);
+}
+
+.burger-card .icon-box {
+  width: 82px;
+  height: 82px;
+}
+
+.burger-card .icon-box img {
+  transform: scale(1.65);
+}
+
+.burger-card .icon-box {
+  cursor: zoom-in;
+}
+
+.burger-card .icon-box:focus-visible {
+  outline: 3px solid var(--brand-orange);
+  outline-offset: 3px;
+}
+
+.image-lightbox[hidden] {
+  display: none;
+}
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(0 0 0 / 78%);
+  cursor: zoom-out;
+}
+
+.image-lightbox img {
+  display: block;
+  width: min(84vw, 520px);
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
+  cursor: default;
+}
+
+.image-lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.image-lightbox-open {
+  overflow: hidden;
+}
+
+.burger-card .text-details > p {
+  color: #454545;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.card-order-footer,
+.burger-order-actions {
+  align-self: end;
+  /* min-height: 68px; */
+}
+
+.card-order-footer {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: minmax(72px, auto) minmax(92px, 1fr);
+  align-items: end;
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.card-footer-price,
+.burger-footer-price {
+  display: block;
+  color: var(--brand-orange-text) !important;
+  line-height: 1.15;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.card-order-footer .order-button {
+  grid-column: 2;
+  grid-row: 1;
+  height: 34px;
+  min-height: 34px;
+  max-height: 34px;
+  margin: 0;
+  padding-inline: 6px;
+  white-space: nowrap;
+}
+
+.menu-item:not(.burger-card) .icon-box {
+  width: 82px;
+  height: 82px;
+}
+
+.menu-item h3 {
+  font-size: 0.9rem;
+  line-height: 1.12;
+}
+
+.menu-item p {
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.menu-item > .text-details {
+  min-width: 0;
 }
 .menu-container {
     overflow-x: auto;        /* horizontal scroll */
@@ -450,11 +591,15 @@ main {
 
 .order-button {
   grid-column: 1 / -1;
+  grid-row: 3;
   width: 100%;
-  margin-top: 0.75rem;
-  padding: 0.45rem 0.75rem;
+  height: 34px;
+  min-height: 34px;
+  max-height: 34px;
+  margin-top: 0;
+  padding: 0 0.75rem;
   border-radius: 5px;
-  background-color: #25D366;
+  background-color: var(--brand-orange);
   color: white;
   font-size: 0.75rem;
   font-weight: bold;
@@ -463,16 +608,17 @@ main {
   transition: background-color 0.2s ease, transform 0.2s ease;
   border: 0;
   cursor: pointer;
+  line-height: 34px;
 }
 
 .order-button:hover,
 .order-button:focus-visible {
-  background-color: #128C7E;
+  background-color: var(--brand-orange-dark);
   transform: translateY(-1px);
 }
 
 .order-button.is-added {
-  background-color: #128C7E;
+  background-color: var(--brand-orange-dark);
   animation: bag-added 0.45s ease;
 }
 
@@ -504,7 +650,7 @@ main {
 
 .call-button:hover,
 .call-button:focus-visible {
-  background: #d97808;
+  background: var(--brand-orange-dark);
 }
 
 .cart-button {
@@ -515,7 +661,7 @@ main {
   border: 0;
   border-radius: 24px;
   padding: 0.65rem 0.9rem;
-  background: #25D366;
+  background: var(--brand-orange);
   color: white;
   font-weight: bold;
   cursor: pointer;
@@ -529,7 +675,7 @@ main {
   padding: 0.1rem 0.3rem;
   border-radius: 10px;
   background: white;
-  color: #128C7E;
+  color: var(--brand-orange-dark);
   text-align: center;
 }
 
@@ -545,7 +691,7 @@ main {
   max-width: min(320px, calc(100% - 2rem));
   padding: 0.75rem 1rem;
   border-radius: 8px;
-  background: #128C7E;
+  background: var(--brand-orange-dark);
   color: white;
   font-size: 0.9rem;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
@@ -653,11 +799,11 @@ main {
 }
 
 .cart-item small span {
-  color: #128C7E;
+  color: var(--brand-orange-dark);
 }
 
 .total-usd {
-  color: #128C7E;
+  color: var(--brand-orange-dark);
   font-size: 0.9rem;
 }
 
@@ -665,7 +811,7 @@ main {
   display: block;
   margin: 0 0 0.5rem;
   padding: 0;
-  color: #128C7E;
+  color: var(--brand-orange-dark);
   font-size: 0.9rem;
   text-align: center;
 }
@@ -688,7 +834,7 @@ main {
 }
 
 .order-options input {
-  accent-color: #128C7E;
+  accent-color: var(--brand-orange);
 }
 
 .quantity-controls {
@@ -715,6 +861,11 @@ main {
   color: white;
   font-weight: bold;
   cursor: pointer;
+}
+
+.checkout-button:hover,
+.checkout-button:focus-visible {
+  background: #128C7E;
 }
 
 .checkout-button:disabled {
@@ -826,7 +977,7 @@ footer.site-footer {
   display: inline-block;
   padding: 0.65rem 1rem;
   border-radius: 6px;
-  background: #25D366;
+  background: var(--brand-orange);
   color: #fff;
   font-weight: 700;
   text-decoration: none;
@@ -834,7 +985,7 @@ footer.site-footer {
 }
 
 .whatsapp-button:hover {
-  background: #128C7E;
+  background: var(--brand-orange-dark);
   transform: translateY(-2px);
 }
 
@@ -861,7 +1012,24 @@ footer.site-footer {
   border-top: 2px solid #d2d2d2;
 }
 
+@media (min-width: 701px) and (max-width: 1399px) {
+  main {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1050px) {
+  main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 700px) {
+  main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline: 8px;
+  }
+
   .featured-slide {
     grid-template-columns: 1fr;
     gap: 0.35rem;
@@ -906,6 +1074,19 @@ footer.site-footer {
   }
 }
 
+@media (max-width: 480px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-item,
+  .menu-item.burger-card {
+    max-width: 340px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
 
 .phone-icon {
   color: #F7941D;
@@ -919,6 +1100,174 @@ footer.site-footer {
     display: flex;
     flex-direction: column;
     gap: 3px;
+}
+
+.burger-options {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.burger-option-group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.menu-item .burger-option-heading {
+  margin: 0;
+  color: #303030;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.burger-protein-options,
+.burger-extra-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.burger-protein-options input {
+  accent-color: var(--brand-orange);
+}
+
+.burger-options label {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  background: #fff;
+  color: #333;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.burger-options label:has(input:checked) {
+  border-color: var(--brand-orange);
+  background: var(--brand-orange-soft);
+  color: #663400;
+}
+
+.burger-options label:focus-within {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+.burger-extra-choice {
+  display: grid !important;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-content: center;
+  column-gap: 8px !important;
+  row-gap: 2px !important;
+}
+
+.burger-cheese-choice,
+.burger-double-choice {
+  grid-column: 1 / -1;
+}
+
+.burger-extra-choice input {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--brand-orange);
+}
+
+.burger-extra-name,
+.burger-double-type {
+  grid-column: 2;
+  color: inherit !important;
+  font-size: inherit;
+  font-weight: 700 !important;
+}
+
+.burger-extra-choice small {
+  grid-column: 2;
+  color: #4a4a4a;
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+.menu-quantity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 106px;
+  padding: 4px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.menu-quantity-controls button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--brand-orange-soft);
+  color: #663400;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.menu-quantity-controls output {
+  min-width: 20px;
+  color: #222;
+  font-weight: 700;
+  text-align: center;
+}
+
+.burger-order-actions {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: 106px minmax(0, 1fr);
+  grid-template-rows: auto 34px;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.burger-order-actions .order-button {
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+  height: 34px;
+  min-height: 34px;
+  max-height: 34px;
+  min-width: 92px;
+  margin-top: 0;
+  padding: 0 6px;
+  line-height: 34px;
+}
+
+.burger-footer-price {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-height: 18px;
+}
+
+.burger-order-actions .menu-quantity-controls {
+  grid-column: 1;
+  grid-row: 2;
+  width: 106px;
+  min-width: 106px;
 }
 
 .size-selector {
@@ -948,7 +1297,7 @@ footer.site-footer {
     width: 13px;
     height: 13px;
     margin: 0;
-    accent-color: #ff7a00;
+    accent-color: var(--brand-orange);
     flex: 0 0 auto;
 }
 
@@ -957,7 +1306,7 @@ footer.site-footer {
 }
 
 .size-selector label.is-selected[data-size="large"] {
-    color: #d97706;
+    color: var(--brand-orange-dark);
 }
 
 .size-selector label span {
@@ -980,6 +1329,6 @@ footer.site-footer {
 }
 
 .prices span:last-child {
-    color: #ff7a00;
+    color: var(--brand-orange);
     font-size: 15px;
 }

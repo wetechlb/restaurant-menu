@@ -30,16 +30,14 @@
         <div class="menu-container">
             <nav >
       <button data-category="all" class="active">All</button>
-      <button data-category="OBurger">Original Burger</button>
+      <button data-category="OBurger">Burger</button>
       <button data-category="Sandwich">Sandwiches</button>
-      <button data-category="Specials">Specials</button>
+      <!--<button data-category="Specials">Specials</button>-->
+      <button data-category="plate">Plate</button>
+          <button data-category="Sub">Sub</button>
       <button data-category="Strips">Strips</button>
       <button data-category="Fries">Fries</button>
-      <button data-category="plate">Plate</button>
-      <!--New Category-->
       <button data-category="Salads">Salads</button>
-      <button data-category="Sub">Sub</button>
-
       <button data-category="Sauce">Sauce</button> 
       <button data-category="drinks">Drinks</button>
 
@@ -96,137 +94,181 @@
 
   <main id="menu">
         <p class="search-empty" hidden>No menu items found.</p>
-    <div class="menu-item OBurger">
+<!--Burger-->
+    <div class="menu-item OBurger burger-card">
       <div class="icon-box">
-          <img decoding="async" src="srcitems/1_classicBurger.webp" loading="lazy" alt="Classic Chicken">
+          <img decoding="async" src="srcitems/1_classicBurger.webp" data-beef-image="srcitems/1_classicBurger.webp" data-chicken-image="srcitems/1_classicBurger.webp" loading="lazy" alt="Classic burger">
       </div>
       <div class="text-details">
-          <h3>Classic Chicken Burger</h3>
-          <p>Chicken, lettuce, tomato, onion, mayo, with fries</p>
-          <span>380,000</span>
+          <h3>Classic Burger</h3>
+          <p>Lettuce, tomato, onion, mayo, fries</p>
+           <div class="prices burger-prices" data-base="380000" data-cheese="100000" data-double="150000">
+          </div>
       </div>
     </div>
-	
-    <div class="menu-item OBurger">
+<!--Burger-->
+    <div class="menu-item OBurger burger-card">
       <div class="icon-box">
-          <img decoding="async" src="srcitems/1_classicBurger.webp"  loading="lazy" alt="Classic beef">
+          <img decoding="async" src="srcitems/1_Lebaneseburger.webp" data-beef-image="srcitems/1_Lebaneseburger.webp" data-chicken-image="srcitems/1_Lebaneseburger.webp" loading="lazy" alt="Lebanese burger">
       </div>
       <div class="text-details">
-          <h3>Classic beef Burger</h3>
-          <p>beef,lettuce,tomato,onion,mayo,with fries</p>
-          <span>380,000</span>
+          <h3>Lebanese Burger</h3>
+          <p>Coleslaw, fries, ketchup, mayo</p>
+            <div class="prices burger-prices" data-base="380000" data-cheese="100000" data-double="150000">
+            </div>
       </div>
     </div>
-<!--Need Image-->
-    <div class="menu-item OBurger">
+<!------Specials Category--->
+    <div class="menu-item OBurger" data-price="700000">
       <div class="icon-box">
-          <img decoding="async" src="srcitems/1_Lebaneseburger.webp" loading="lazy" alt="Lebanese beef burger">
+          <img decoding="async" src="srcitems/mrburger.webp" loading="lazy" alt="Mr.burger">
       </div>
       <div class="text-details">
-          <h3>Lebanese beef burger</h3>
-          <p>Beef,coleslaw,fries,Ketchup, mayo</p>
-          <span>380,000</span>
-      </div>
-    </div>
-    <!--New Item-->
-    <div class="menu-item OBurger">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/1_Lebanese.webp" loading="lazy" alt="Lebanese beef burger">
-      </div>
-      <div class="text-details">
-          <h3>Lebanese chicken burger</h3>
-          <p>Chicken,coleslaw,fries,cocktails sauce</p>
-          <span>380,000</span>
-      </div>
-    </div>
-<!---->
-    <div class="menu-item OBurger">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/1_Lebaneseburger.webp" loading="lazy" alt="Lebanese cheese burger">
-      </div>
-      <div class="text-details">
-          <h3>Lebanese cheese burger</h3>
-          <p>beef, coleslaw, fries, Ketchup, mayo, cheddar slice</p>
-          <span>430,000</span>
-      </div>
-    </div>
-<!------>
-    <div class="menu-item OBurger">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/1_classicBurger.webp" loading="lazy" alt="Classic cheese burger">
-      </div>
-      <div class="text-details">
-          <h3>Classic cheese burger</h3>
-          <p>1 beef or 1 Chicken, lettuce, tomato, pickles, onion,mayo,cheddar slice,prunelle bun-with fries</p>
-          <span>430,000</span>
-      </div>
-    </div>
-<!------------------------------------------->
-    <div class="menu-item OBurger">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/1_Lebaneseburger.webp" loading="lazy" alt="Double cheese burger">
-      </div>
-      <div class="text-details">
-          <h3>Double cheese burger</h3>
-          <p>beef,coleslaw,fries,Ketchup,mayo,double cheddar</p>
-          <span>450,000</span>
-      </div>
-    </div>
-<!------------------------------------------->
-    <div class="menu-item OBurger">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/1_classicBurger.webp" loading="lazy" alt="Double Classic burger">
-      </div>
-      <div class="text-details">
-          <h3>Double Classic burger</h3>
-          <p>2 beef Pieces or 2 Chicken Pieces, lettuce, tomato, pickles, onion, mayo, prunelle bun-with fries</p>
-          <span>500,000</span>
-      </div>
-    </div>
-<!------------------------------------------->
-    <div class="menu-item OBurger">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/1_Lebaneseburger.webp" loading="lazy" alt="Double Chicken burger">
-      </div>
-      <div class="text-details">
-          <h3>Double Chicken burger</h3>
-          <p>2 Pieces Chicken, coleslaw, Ketchup, mayo, fries</p>
-          <span>600,000</span>
-      </div>
-    </div>
-<!------------------------>
-    <div class="menu-item OBurger">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/1_Lebaneseburger.webp" loading="lazy" alt="Double beef burger">
-      </div>
-      <div class="text-details">
-          <h3>Double beef burger</h3>
-          <p>2 Pieces beef, coleslaw, Ketchup, mayo, fries</p>
-          <span>500,000</span>
-      </div>
-    </div>
-<!------------------------>
-    <div class="menu-item OBurger">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/1_Lebaneseburger.webp" loading="lazy" alt="Lebanese Double beef burger and double cheese">
-      </div>
-      <div class="text-details">
-          <h3>Double Lebanese And double cheese</h3>
-          <span>600,000</span>
+          <h3>Mr.Burger</h3>
+          <p>Beef patty, Mozzarella patty,lettuce, tomato,Mayo sauce,BBQ Sauce,1 Sauce cup,1 Soft drink,prunelle bun,with Fries</p>
       </div>
     </div>
 
-<!------------------------>
-    <div class="menu-item OBurger">
+    <div class="menu-item OBurger" data-price="400000">
       <div class="icon-box">
-          <img decoding="async" src="srcitems/1_classicBurger.webp" loading="lazy" alt="Lebanese Double beef burger and double cheese">
+          <img decoding="async" src="srcitems/tawookburger.webp" loading="lazy" alt="Tawook Burger">
       </div>
       <div class="text-details">
-          <h3>Double Classic And double cheese</h3>
-          <span>600,000</span>
+          <h3>Tawook Burger</h3>
+          <p>Tawook,garlic,pickles,coleslaw,fries</p>
       </div>
     </div>
 
+    <div class="menu-item OBurger" data-price="500000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/mexican.webp" loading="lazy" alt="Mexican Burger">
+      </div>
+      <div class="text-details">
+          <h3>Mexican Burger</h3>
+          <p>Chicken,mushroom,onion,green pepper,cheddar slice,cheddar sauce,fries</p>
+      </div>
+    </div>
+
+    <div class="menu-item OBurger" data-price="500000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/shawarmaburger.webp" loading="lazy" alt="Shawarma Burger">
+      </div>
+      <div class="text-details">
+          <h3>Shawarma Burger</h3>
+          <p>Chicken,Cocktail Sauce,lettuce,fries</p>
+      </div>
+    </div>
+<!------->
+    <div class="menu-item OBurger" data-price="500000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/specialbeef.webp" loading="lazy" alt="Special Beef">
+      </div>
+      <div class="text-details">
+          <h3>Special Beef</h3>
+          <p>Beef,caramelized onion,caramelized tomato,cheddar slice,mayo,cheddar sauce,fries</p>
+      </div>
+    </div>
+
+    <div class="menu-item OBurger" data-price="600000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/zinger burger.webp" loading="lazy" alt="Zinger Burger">
+      </div>
+      <div class="text-details">
+          <h3>Zinger</h3>
+		  <p>zinger , lettuce,tomato,spicy sauce,cocktail sauce,Cheddar Sauce,fries</p>
+      </div>
+    </div>
+
+    <div class="menu-item OBurger" data-price="500000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/turkey burger.webp" loading="lazy" alt="Turkey Burger">
+      </div>
+      <div class="text-details">
+          <h3>Turkey Burger</h3>
+          <p>Chicken Burger,tomato,turkey,lettuce,honey mustard,cheddar slice,fries</p>
+      </div>
+    </div>
+
+    <div class="menu-item OBurger" data-price="600000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/mushroom burger.webp" loading="lazy" alt="Mushroom Burger">
+      </div>
+      <div class="text-details">
+          <h3>Mushroom Burger</h3>
+		  <p>Beef Or Chicken patty,mushroom,mozarella,iceberg,bbq sauce,mayo sauce,cheddar sauce,fries</p>
+      </div>
+    </div>
+
+    <div class="menu-item OBurger" data-price="500000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/sitosburger.webp" loading="lazy" alt="Sitos Burger">
+      </div>
+      <div class="text-details">
+          <h3>Sitos Burger</h3>
+		  <p>Beef Or Chicken patty,sitos chips,cocktail sauce,cheddar sauce,cheddar slice,fries</p>
+      </div>
+    </div>
+<!---Check--->
+    <div class="menu-item OBurger" data-price="550000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/smashedburger.webp" loading="lazy" alt="Smash Burger">
+      </div>
+      <div class="text-details">
+          <h3>Smash Burger</h3>
+		  <p>(3x) Beef patty,(3x)cheddar slice,caramelize onion,mayo,bbq sauce,fries</p>
+      </div>
+    </div>
+
+    <div class="menu-item OBurger" data-price="550000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/crunchy burger.webp" loading="lazy" alt="Crunchy Burger">
+      </div>
+      <div class="text-details">
+          <h3>Crunchy Burger</h3>
+		  <p>2 Pieces  crispy,mayo,ketchup Sauce,cheddar sauce,chips sticks,fries</p>
+      </div>
+    </div>
+<!---sura--->
+    <div class="menu-item OBurger" data-price="600000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/mozburger.webp" loading="lazy" alt="Mozzarella Burger">
+      </div>
+      <div class="text-details">
+          <h3>Mozzarella Burger</h3>
+		  <p>Beef or Chicken patty,Mozzarella grilled,lettuce,tomato,pickles,cheddar sauce,bbq sauce,mayo,Chips sticks,fries</p>
+      </div>
+    </div>
+<!----sura--->
+    <div class="menu-item OBurger" data-price="600000">
+      <div class="icon-box">
+        <span class="ribbon">Top Choice</span>
+          <img decoding="async" src="srcitems/crazy burger1.webp" loading="lazy" alt="Crazy Burger">
+      </div>
+      <div class="text-details">
+          <h3>Crazy Burger</h3>
+		   <p>2 Pieces  crispy,2 pieces mozzarella sticks,mayo,bbq Sauce,Cheddar Sauce,chips sticks,fries</p>
+      </div>
+    </div>
+      <!------>
+        <div class="menu-item OBurger" data-price="550000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/Chicken Ranch.webp" loading="lazy" alt="Chicken Ranch">
+      </div>
+      <div class="text-details">
+          <h3>Chicken Ranch</h3>
+		  <p>2 pieces crispy,lettuce,tomato,ranch sauce,honey mustard,fries</p>
+      </div>
+    </div>
+    <!------>
+    <div class="menu-item OBurger" data-price="600000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/Smoky Beef.webp" loading="lazy" alt="Smoky Beef">
+      </div>
+      <div class="text-details">
+          <h3>Smoky Beef</h3>
+		  <p>beef or chicken patty,mozzarella patty,honey mustard,bbq & mayo Sauce ,lettuce,cheddar sauce,Chips Sticks,Fries</p>
+      </div>
+    </div>
 <!---New Category Sandwich--->
 <div class="menu-item Sandwich">
   <div class="icon-box">
@@ -236,11 +278,7 @@
       <h3>Potato Sandwich</h3>
       <p>Fries, Ketchup, garlic, coleslaw</p>
 
-      <div class="prices">
-          <span>Regular: 150,000</span>
-          <span>Large: 230,000</span>
-      </div>
-
+      <div class="prices" data-regular="150000" data-large="230000"></div>
   </div>
 </div>
 <!------------------------------------------->
@@ -251,10 +289,7 @@
       <div class="text-details">
           <h3>Beef Burger Sandwich</h3>
           <p>beef,coleslaw,mayo Ketchup,fries</p>
-    <div class="prices">
-          <span>Regular: 350,000</span>
-          <span>Large: 530,000</span>
-    </div>
+    <div class="prices" data-regular="350000" data-large="530000"></div>
       </div>
     </div>
 <!--------->
@@ -265,10 +300,7 @@
       <div class="text-details">
           <h3>Chicken Burger Sandwich</h3>
           <p>Chicken burger, coleslaw, Cocktail sauce, Fries</p>
-    <div class="prices">
-          <span>Regular: 350,000</span>
-          <span>Large: 530,000</span>
-    </div>
+    <div class="prices" data-regular="350000" data-large="530000"></div>
       </div>
     </div>
 <!---sura--->
@@ -280,10 +312,7 @@
           <h3>Tawook Sandwich</h3>
           <p>Tawook,coleslaw,garlic,Fries</p>
           
-        <div class="prices">
-          <span>Regular: 350,000</span>
-          <span>Large: 530,000</span>
-      </div>
+        <div class="prices" data-regular="350000" data-large="530000"></div>
       </div>
     </div>
 <!----sura and we should to write fahita code----->
@@ -294,10 +323,7 @@
       <div class="text-details">
           <h3>Shawarma Sandwich</h3>
           <p>Chicken Shawarma,,garlic,Fries</p>
-        <div class="prices">
-          <span>Regular: 350,000</span>
-          <span>Large: 530,000</span>
-      </div>
+        <div class="prices" data-regular="350000" data-large="530000"></div>
       </div>
     </div>
 <!---sura---->
@@ -308,57 +334,50 @@
       <div class="text-details">
           <h3>Crispy Sandwich</h3>
           <p>2 Pieces crispy,coleslaw,garlic,Ketchup,Fries</p>
-        <div class="prices">
-          <span>Regular: 350,000</span>
-          <span>Large: 530,000</span>
-      </div>
+        <div class="prices" data-regular="350000" data-large="530000"></div>
       </div>
     </div>
-    <div class="menu-item Sandwich">
+    <div class="menu-item Sandwich" data-price="500000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/2_Boneless.webp" loading="lazy" alt="Boneless Sandwich">
       </div>
       <div class="text-details">
           <h3>Boneless Sandwich</h3>
-          <p>2 Pieces Crispy, BBQ, Mayo, Cheddar Sauce, Chips Sticks, Tortilla, with Fries </p>
-          <span>500,000</span>
+          <p>2 Pieces Crispy, BBQ, Mayo, Cheddar Sauce, Chips Sticks, Tortilla, with Fries</p>
       </div>
     </div>
 	<!-------------------------->
-	    <div class="menu-item Sandwich">
+	    <div class="menu-item Sandwich" data-price="500000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/2_Crunchy.webp" loading="lazy" alt="Crunchy Sandwich">
       </div>
       <div class="text-details">
           <h3>Crunchy Sandwich</h3>
           <p>2 Pieces Crispy, Ketchup, mayo, Cheddar Sauce, Chips Sticks, Tortilla, with Fries</p>
-          <span>500,000</span>
       </div>
     </div>
 <!----sura--->
-	<div class="menu-item Sandwich">
+	<div class="menu-item Sandwich" data-price="500000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/2_SpciyCrunch.webp" loading="lazy" alt="Spicy Crunch Wrap">
       </div>
       <div class="text-details">
           <h3>Spicy Crunch Wrap</h3>
           <p>2 pieces Crispy, lettuce, Spicy Sauce, Cocktail Sauce, Cheddar Sauce, Chips Sticks, Tortilla, with Fries</p>
-          <span>500,000</span>
       </div>
     </div>
     <!----Check--->
-	<div class="menu-item Sandwich">
+	<div class="menu-item Sandwich" data-price="600000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/2_ZingerMaster.webp" loading="lazy" alt="Zinger Master">
       </div>
       <div class="text-details">
           <h3>Zinger Master</h3>
           <p>Zinger Chicken ,lettuce,tomato,BBQ,Mayo ,cheddar slice,Tortilla And fries</p>
-          <span>600,000</span>
       </div>
     </div>
     <!----NEW--->
-	<div class="menu-item Sandwich is-new">
+	<div class="menu-item Sandwich is-new" data-price="600000">
       <div class="icon-box">
           <span class="ribbon">NEW</span>
           <img decoding="async" src="srcitems/2_Crunchilla.webp" loading="lazy" alt="Crunchilla">
@@ -366,468 +385,247 @@
       <div class="text-details">
           <h3>Crunchilla</h3>
           <p>2 pieces Crispy, lettuce, tomato, Mozzarella patty, BBQ Sauce,honey mustard Sauce,cheddar Sauce,Tortilla And fries</p>
-          <span>600,000</span>
       </div>
     </div>
     <!----NEW--->
-	<div class="menu-item Sandwich">
+	<div class="menu-item Sandwich" data-price="500000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/2_Twister.webp" loading="lazy" alt="Twister Wrap">
       </div>
       <div class="text-details">
           <h3>Twister Wrap</h3>
           <p>2 pieces Crispy, lettuce, pickles, tomato, BBQ Sauce,honey mustard Sauce,cheddar Sauce,Tortilla And fries</p>
-          <span>500,000</span>
-      </div>
-    </div>
-<!------Specials Category--->
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/B_MrBurger.webp" loading="lazy" alt="Mr.burger">
-      </div>
-      <div class="text-details">
-          <h3>Mr.burger</h3>
-          <p>Beef patty,Mozzarella patty,lettuce,tomato,Mayo sauce,BBQ Sauce,1 Sauce cup,1 Soft drink,prunelle bun,with Fries</p>
-          <span>700,000</span>
       </div>
     </div>
 
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/tawookburger.webp" loading="lazy" alt="Tawook Burger">
-      </div>
-      <div class="text-details">
-          <h3>Tawook Burger</h3>
-          <p>Tawook,garlic,pickles,coleslaw,fries</p>
-          <span>400,000</span>
-      </div>
-    </div>
+  <!--------Category Plate------->
 
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/Mexican burger.webp" loading="lazy" alt="Mexican Burger">
-      </div>
-      <div class="text-details">
-          <h3>Mexican Burger</h3>
-          <p>Chicken,mushroom,onion,green pepper,cheddar slice,cheddar sauce,fries</p>
-          <span>500,000</span>
-      </div>
-    </div>
-
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/shawarma burger.webp" loading="lazy" alt="Shawarma Burger">
-      </div>
-      <div class="text-details">
-          <h3>Shawarma Burger</h3>
-          <p>Chicken,Cocktail Sauce,lettuce,fries</p>
-          <span>500,000</span>
-      </div>
-    </div>
-<!------->
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/specialbeef.webp" loading="lazy" alt="Special Beef">
-      </div>
-      <div class="text-details">
-          <h3>Special Beef</h3>
-          <p>Beef,caramelized onion,caramelized tomato,cheddar slice,mayo,cheddar sauce,fries</p>
-          <span>500,000</span>
-      </div>
-    </div>
-
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/turkey burger.webp" loading="lazy" alt="Turkey Burger">
-      </div>
-      <div class="text-details">
-          <h3>Turkey Burger</h3>
-          <p>Chicken Burger,tomato,turkey,lettuce,honey mustard,cheddar slice,fries</p>
-          <span>500,000</span>
-      </div>
-    </div>
-
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/mushroom burger.webp" loading="lazy" alt="Mushroom Burger">
-      </div>
-      <div class="text-details">
-          <h3>Mushroom Burger</h3>
-		  <p>Beef Or Chicken patty,mushroom,mozarella,iceberg,bbq sauce,mayo sauce,cheddar sauce,fries</p>
-          <span>600,000</span>
-      </div>
-    </div>
-
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/sitos burger.webp" loading="lazy" alt="Sitos Burger">
-      </div>
-      <div class="text-details">
-          <h3>Sitos Burger</h3>
-		  <p>Beef Or Chicken patty,sitos chips,cocktail sauce,cheddar sauce,cheddar slice,fries</p>
-          <span>500,000</span>
-      </div>
-    </div>
-<!---Check--->
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/smashedburger.webp" loading="lazy" alt="Smash Burger">
-      </div>
-      <div class="text-details">
-          <h3>Smash Burger</h3>
-		  <p>(3x) Beef patty,(3x)cheddar slice,caramelize onion,mayo,bbq sauce,fries</p>
-          <span>550,000</span>
-      </div>
-    </div>
-
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/crunchy burger.webp" loading="lazy" alt="Crunchy Burger">
-      </div>
-      <div class="text-details">
-          <h3>Crunchy Burger</h3>
-		  <p>2 Pieces  crispy,mayo,ketchup Sauce,cheddar sauce,chips sticks,fries</p>
-          <span>550,000</span>
-      </div>
-    </div>
-<!---sura--->
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/logo.webp" loading="lazy" alt="Mozzarella Burger">
-      </div>
-      <div class="text-details">
-          <h3>Mozzarella Burger</h3>
-		  <p>beef or chicken patty,Mozzarella grilled,lettuce,tomato,pickles,cheddar sauce,bbq sauce,mayo,Chips sticks,fries</p>
-          <span>600,000</span>
-      </div>
-    </div>
-<!----sura--->
-    <div class="menu-item Specials">
-      <div class="icon-box">
-        <span class="ribbon">Top Choice</span>
-          <img decoding="async" src="srcitems/crazy burger1.webp" loading="lazy" alt="Crazy Burger">
-      </div>
-      <div class="text-details">
-          <h3>Crazy Burger</h3>
-		   <p>2 Pieces  crispy,2 pieces mozzarella sticks,mayo,bbq Sauce,Cheddar Sauce,chips sticks,fries</p>
-          <span>600,000</span>
-      </div>
-    </div>
-
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/zinger burger.webp" loading="lazy" alt="Zinger Burger">
-      </div>
-      <div class="text-details">
-          <h3>Zinger</h3>
-		  <p>zinger , lettuce,tomato,spicy sauce,cocktail sauce,Cheddar Sauce,fries </p>
-          <span>600,000</span>
-      </div>
-    </div>
-      <!--- NEW --->
-        <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/Chicken Ranch.webp" loading="lazy" alt="Chicken Ranch">
-      </div>
-      <div class="text-details">
-          <h3>Chicken Ranch</h3>
-		  <p>2 pieces crispy,lettuce,tomato,ranch sauce,honey mustard,fries </p>
-          <span>550,000</span>
-      </div>
-    </div>
-    <!------>
-    <div class="menu-item Specials">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/Smoky Beef.webp" loading="lazy" alt="Smoky Beef">
-      </div>
-      <div class="text-details">
-          <h3>Smoky Beef</h3>
-		  <p>beef or chicken patty,mozzarella patty,honey mustard,bbq & mayo Sauce ,lettuce,cheddar sauce,Chips Sticks,Fries</p>
-          <span>600,000</span>
-      </div>
-    </div>
-  
-    <!--- Fries Category --->
-    <div class="menu-item Fries">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/small fries.webp" loading="lazy" alt="Small plate">
-      </div>
-      <div class="text-details">
-          <h3>Small plate</h3>
-          <span>150,000</span>
-      </div>
-    </div>
-    
-    <div class="menu-item Fries">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/medium fries.webp" loading="lazy"  alt="Medium plate">
-      </div>
-      <div class="text-details">
-          <h3>Medium plate</h3>
-          <span>280,000</span>
-      </div>
-    </div>
-
-    <div class="menu-item Fries">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/large fries.webp" loading="lazy" alt="Large plate">
-      </div>
-      <div class="text-details">
-          <h3>Large plate</h3>
-          <span>400,000</span>
-      </div>
-    </div>
-
-<!--------Category Salads------->
-    <div class="menu-item Salads">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/logo.webp" loading="lazy" alt="Small coleslaw">
-      </div>
-      <div class="text-details">
-          <h3>Small coleslaw</h3>
-          <span>90,000</span>
-      </div>
-    </div>
-<!---------->
-    <div class="menu-item Salads">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/logo.webp" loading="lazy" alt="Large coleslaw">
-      </div>
-      <div class="text-details">
-          <h3> Large coleslaw</h3>
-          <span>150,000</span>
-      </div>
-    </div>
-<!--------Category Sub------->
-    <div class="menu-item Sub">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/mexicana.webp" loading="lazy" alt="Mexicana Sub">
-      </div>
-      <div class="text-details">
-          <h3>Mexicana Sub</h3>
-          <span>500,000</span>
-      </div>
-    </div>
-<!---------->
-    <div class="menu-item Sub">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/fahita.webp" loading="lazy" alt="Fahita Sub">
-      </div>
-      <div class="text-details">
-          <h3> Fahita Sub</h3>
-          <span>500,000</span>
-      </div>
-    </div>
-<!--------Category Plate------->
-    <div class="menu-item plate">
-      <div class="icon-box">
-          <img decoding="async" src="srcitems/logo.webp" loading="lazy" alt="Plate burger">
-      </div>
-      <div class="text-details">
-          <h3>Plate burger</h3>
-          <span>500,000</span>
-      </div>
-    </div>
-<!---------->
-    <div class="menu-item plate">
+    <div class="menu-item plate" data-price="700000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/logo.webp" loading="lazy" alt="Plate Crispy">
       </div>
       <div class="text-details">
           <h3>Plate Crispy</h3>
-          <span>700,000</span>
+          <p>5 Pieces Crispy ,fries ,2 mini bun ,coleslaw ,pickles ,mayo ,garlic , ketchup</p>
       </div>
     </div>
 <!---------->
-    <div class="menu-item plate">
+    <div class="menu-item plate" data-price="600000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/logo.webp" loading="lazy" alt="Plate Tawook">
       </div>
       <div class="text-details">
           <h3>Plate Tawook</h3>
-          <span>600,000</span>
+          <p>Marinated chicken breast, garlic, coleslaw, mayo ,fries, pickles & ketchup.</p>
       </div>
     </div>
 <!---------->
-    <div class="menu-item plate">
+    <div class="menu-item plate" data-price="600000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/logo.webp" loading="lazy" alt="Plate Shawarma">
       </div>
       <div class="text-details">
           <h3>Plate Shawarma</h3>
-          <span>600,000</span>
+          <p>chicken Shawarma, garlic, mayo,fries, pickles.</p>
       </div>
     </div>
 <!---------->
-    <div class="menu-item plate">
+    <div class="menu-item plate" data-price="700000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/logo.webp" loading="lazy" alt="Plate Shawarma">
       </div>
       <div class="text-details">
           <h3>Sliced Shawarma</h3>
-          <span>700,000</span>
+          <p>chicken Shawarma, garlic, mayo,fries, pickles.</p>
       </div>
     </div>
 <!---------->
-    <div class="menu-item plate">
+    <div class="menu-item plate" data-price="500000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/loaded fries1.webp" loading="lazy" alt="Loaded Fries">
       </div>
       <div class="text-details">
           <h3>Loaded Fries</h3>
           <p>Fries, 3 Pieces crispy, coleslaw, cheddar sauce, Ketchup, mayo, chips sticks, prunelle bun with fries</p>
-          <span>500,000</span>
       </div>
     </div>
+    <!--- Fries Category --->
+    <div class="menu-item Fries" data-price="150000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/small fries.webp" loading="lazy" alt="Small plate">
+      </div>
+      <div class="text-details">
+          <h3>Small plate</h3></div>
+    </div>
+    
+    <div class="menu-item Fries" data-price="280000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/medium fries.webp" loading="lazy"  alt="Medium plate">
+      </div>
+      <div class="text-details">
+          <h3>Medium plate</h3></div>
+    </div>
+
+    <div class="menu-item Fries" data-price="400000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/large fries.webp" loading="lazy" alt="Large plate">
+      </div>
+      <div class="text-details">
+          <h3>Large plate</h3></div>
+    </div>
+
+<!--------Category Salads------->
+    <div class="menu-item Salads" data-price="90000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/logo.webp" loading="lazy" alt="Small coleslaw">
+      </div>
+      <div class="text-details">
+          <h3>Small coleslaw</h3></div>
+    </div>
+<!---------->
+    <div class="menu-item Salads" data-price="150000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/logo.webp" loading="lazy" alt="Large coleslaw">
+      </div>
+      <div class="text-details">
+          <h3>Large coleslaw</h3></div>
+    </div>
+<!--------Category Sub------->
+    <div class="menu-item Sub" data-price="500000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/mexicana.webp" loading="lazy" alt="Mexicana Sub">
+      </div>
+      <div class="text-details">
+          <h3>Mexicana Sub</h3></div>
+    </div>
+<!---------->
+    <div class="menu-item Sub" data-price="500000">
+      <div class="icon-box">
+          <img decoding="async" src="srcitems/fahita.webp" loading="lazy" alt="Fahita Sub">
+      </div>
+      <div class="text-details">
+          <h3>Fahita Sub</h3></div>
+    </div>
+
 <!--------Category Drinks------->
-    <div class="menu-item drinks">
+    <div class="menu-item drinks" data-price="30000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/logo.webp" loading="lazy" alt="Water">
       </div>
       <div class="text-details">
-          <h3>Water</h3>
-          <span>30,000</span>
-      </div>
+          <h3>Water</h3></div>
     </div>
 <!---------->	
-	<div class="menu-item drinks">
+	<div class="menu-item drinks" data-price="100000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/mirinda.webp" loading="lazy" alt="mirinda">
       </div>
       <div class="text-details">
-          <h3>Mirinda Can</h3>
-          <span>100,000</span>
-      </div>
+          <h3>Mirinda Can</h3></div>
     </div>
 <!---------->	
-	<div class="menu-item drinks">
+	<div class="menu-item drinks" data-price="100000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/7up.webp" loading="lazy" alt="7up">
       </div>
       <div class="text-details">
-          <h3>7up Can</h3>
-          <span>100,000</span>
-      </div>
+          <h3>7up Can</h3></div>
     </div>
 <!---------->
-    <div class="menu-item drinks">
+    <div class="menu-item drinks" data-price="100000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/pepsi.webp" loading="lazy" alt="Pepsi Can">
       </div>
       <div class="text-details">
-          <h3>Pepsi Can</h3>
-          <span>100,000</span>
-      </div>
+          <h3>Pepsi Can</h3></div>
     </div>
 <!--------Category Strips------->
-    <div class="menu-item Strips">
+    <div class="menu-item Strips" data-price="330000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/mozzarellasticks.webp" loading="lazy" alt="3 Mozzarella Sticks">
       </div>
       <div class="text-details">
-          <h3>3 Mozzarella Sticks</h3>
-          <span>330,000</span>
-      </div>
+          <h3>3 Mozzarella Sticks</h3></div>
     </div>
 <!---------->
-    <div class="menu-item Strips">
+    <div class="menu-item Strips" data-price="380000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/logo.webp" loading="lazy" alt="3 Crispy Pieces">
       </div>
       <div class="text-details">
-          <h3>3 Crispy Pieces</h3>
-          <span>380,000</span>
-      </div>
+          <h3>3 Crispy Pieces</h3></div>
     </div>
 <!--------Category Sauce------->
-    <div class="menu-item Sauce">
+    <div class="menu-item Sauce" data-price="20000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/ketchup sauce.webp" loading="lazy" alt="Ketchup Sauce">
       </div>
       <div class="text-details">
-          <h3>ketchup Sauce</h3>
-          <span>20,000</span>
-      </div>
+          <h3>Ketchup Sauce</h3></div>
     </div>
 <!---------->
-    <div class="menu-item Sauce">
+    <div class="menu-item Sauce" data-price="30000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/mayo sauce.webp" loading="lazy" alt="Mayo Sauce">
       </div>
       <div class="text-details">
-          <h3>Mayo Sauce</h3>
-          <span>30,000</span>
-      </div>
+          <h3>Mayo Sauce</h3></div>
     </div>
 <!---------->
-    <div class="menu-item Sauce">
+    <div class="menu-item Sauce" data-price="50000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/cocktail sauce.webp" loading="lazy" alt="Cocktail Sauce">
       </div>
       <div class="text-details">
-          <h3>Cocktail Sauce</h3>
-          <span>50,000</span>
-      </div>
+          <h3>Cocktail Sauce</h3></div>
     </div>
 <!---------->
-    <div class="menu-item Sauce">
+    <div class="menu-item Sauce" data-price="50000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/cheddar sauce.webp" loading="lazy" alt="Cheddar Sauce">
       </div>
       <div class="text-details">
-          <h3>Cheddar Sauce</h3>
-          <span>50,000</span>
-      </div>
+          <h3>Cheddar Sauce</h3></div>
     </div>
 <!---------->
-    <div class="menu-item Sauce">
+    <div class="menu-item Sauce" data-price="50000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/garlic.webp" loading="lazy" alt="Garlic Sauce">
       </div>
       <div class="text-details">
-          <h3>Garlic Sauce</h3>
-          <span>50,000</span>
-      </div>
+          <h3>Garlic Sauce</h3></div>
     </div>
 <!---------->
-    <div class="menu-item Sauce">
+    <div class="menu-item Sauce" data-price="50000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/avoca sauce.webp" loading="lazy" alt="Avocado Sauce">
       </div>
       <div class="text-details">
-          <h3>Avocado Sauce</h3>
-          <span>50,000</span>
-      </div>
+          <h3>Avocado Sauce</h3></div>
     </div>
 <!---------->
-    <div class="menu-item Sauce">
+    <div class="menu-item Sauce" data-price="50000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/BBQ sauce.webp" loading="lazy" alt="BBQ Sauce">
       </div>
       <div class="text-details">
-          <h3>BBQ Sauce</h3>
-          <span>50,000</span>
-      </div>
+          <h3>BBQ Sauce</h3></div>
     </div>
 <!---------->
-    <div class="menu-item Sauce">
+    <div class="menu-item Sauce" data-price="50000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/honey mustard sauce.webp" loading="lazy" alt="Honey Mustard Sauce">
       </div>
       <div class="text-details">
-          <h3>Honey Mustard Sauce</h3>
-          <span>50,000</span>
-      </div>
+          <h3>Honey Mustard Sauce</h3></div>
     </div>
 <!---------->
-    <div class="menu-item Sauce">
+    <div class="menu-item Sauce" data-price="50000">
       <div class="icon-box">
           <img decoding="async" src="srcitems/spicy sauce.webp" loading="lazy" alt="Spicy Sauce">
       </div>
       <div class="text-details">
-          <h3>Spicy Sauce</h3>
-          <span>50,000</span>
-      </div>
+          <h3>Spicy Sauce</h3></div>
     </div>
  <!--class ="right-align-footer"--crazy burger , double beef and double chicken Mr burger shawarma burger turkey burger these items need code ---->
 
